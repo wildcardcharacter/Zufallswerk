@@ -36,6 +36,14 @@ Die Anwendung nutzt Haskell und GTK 3. [English documentation](README.md).
        alt="PIN-Generator mit Sichtbarkeits- und Erzeugungsoptionen">
 </p>
 
+### Über Zufallswerk
+
+<p align="center">
+  <img src="assets/screenshots/about.png"
+       width="600"
+       alt="Über-Zufallswerk-Dialog mit Versionsnummer 2.1.2">
+</p>
+
 Die Entropie ist ein theoretischer Schätzwert. Bei Passwörtern wird eine
 gleichverteilte, unabhängige Auswahl aus dem gewählten Zeichensatz angenommen.
 Bei Wortpassphrasen wird mit Zurücklegen aus der Wortliste gezogen. Der Wert

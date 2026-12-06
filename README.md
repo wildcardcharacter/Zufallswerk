@@ -233,7 +233,7 @@ The application includes a dedicated About dialog with:
 <p align="center">
   <img src="assets/screenshots/about.png"
        width="600"
-       alt="About Zufallswerk">
+       alt="About dialog for Zufallswerk 2.1.2">
 </p>
 
 ---
