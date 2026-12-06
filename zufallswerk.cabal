@@ -1,6 +1,6 @@
 cabal-version: 3.0
 name: zufallswerk
-version: 2.1.1
+version: 2.1.2
 build-type: Simple
 
 extra-source-files:
@@ -8,6 +8,7 @@ extra-source-files:
     assets/words/words_de.txt
     assets/words/words_en_eff.txt
     assets/logo/zufallswerk-256.png
+    assets/screenshots/*.png
     data/style.css
 
 executable zufallswerk
@@ -16,6 +17,7 @@ executable zufallswerk
         Zufallswerk.Core
         Zufallswerk.Password
         Zufallswerk.Passphrase
+        Zufallswerk.Pin
         Zufallswerk.Language
         Zufallswerk.Settings
         Zufallswerk.Updater

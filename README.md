@@ -5,7 +5,7 @@
 <h1 align="center">🔐 Zufallswerk</h1>
 
 <p align="center">
-  <strong>A modern password & passphrase generator for Linux</strong>
+  <strong>A modern password, PIN & passphrase generator for Linux</strong>
 </p>
 
 <p align="center">
@@ -15,7 +15,7 @@
 **Language:** English · [Deutsch](README.de.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.1.1-2ea44f?style=for-the-badge">
+  <img src="https://img.shields.io/badge/version-2.1.2-2ea44f?style=for-the-badge">
   <img src="https://img.shields.io/badge/platform-Linux-333333?style=for-the-badge&logo=linux">
   <img src="https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian">
   <img src="https://img.shields.io/badge/Haskell-5e5086?style=for-the-badge&logo=haskell">
@@ -27,7 +27,7 @@
 
 ## ✨ About
 
-**Zufallswerk** is a lightweight password and passphrase generator for
+**Zufallswerk** is a lightweight password, PIN and passphrase generator for
 Linux, written in **Haskell** with a native **GTK-based graphical
 interface**.
 
@@ -58,6 +58,13 @@ Choose the character sets to use:
 - Special characters
 
 Generated passwords are automatically copied to the clipboard.
+
+### 🔢 PIN Generator
+
+Generate one or more numeric PINs with a configurable length of **4–12 digits**.
+The last selected length is remembered. PINs are hidden by default, and each
+generated PIN has its own copy button. Options can avoid repeated adjacent
+digits, exclude `0` and `1`, and format longer PINs in groups of four.
 
 ---
 
@@ -159,7 +166,7 @@ integrate naturally with dark and light Linux desktop environments.
 
 ### 📋 Clipboard Integration
 
-Generated passwords and passphrases are automatically copied to the
+Generated passwords, PINs and passphrases are automatically copied to the
 clipboard so they can be used immediately.
 Clipboard errors are shown in the window. Clipboard integration uses `wl-copy` on Wayland and `xclip` on
 X11; the matching `wl-clipboard` or `xclip` package is required.
@@ -195,6 +202,14 @@ The application includes a dedicated About dialog with:
   <img src="assets/screenshots/main-window.png"
        width="700"
        alt="Zufallswerk main window">
+</p>
+
+### PIN Generator
+
+<p align="center">
+  <img src="assets/screenshots/pin.png"
+       width="450"
+       alt="Zufallswerk PIN generator with privacy and generation options">
 </p>
 
 ### Password Generator
@@ -294,13 +309,13 @@ A Debian package can be built directly from the project:
 This creates a package for the current system architecture, for example:
 
 ```text
-zufallswerk_2.1.1_amd64.deb
+zufallswerk_2.1.2_amd64.deb
 ```
 
 Install the package with:
 
 ```bash
-sudo apt install ./zufallswerk_2.1.1_amd64.deb
+sudo apt install ./zufallswerk_2.1.2_amd64.deb
 ```
 
 The package includes the application, desktop entry, icon, GTK stylesheet and
@@ -308,7 +323,7 @@ both word lists: `words_de.txt` and the English EFF list `words_en_eff.txt`.
 They are installed under `/usr/share/zufallswerk/words/`. The EFF list's
 license and attribution are included in the package documentation. Python 3
 is included as a dependency for release checks and package downloads. Push a
-version tag such as `v2.1.1` to build a Debian package and create or update a
+version tag such as `v2.1.2` to build a Debian package and create or update a
 GitHub Release automatically.
 
 The **Check for updates** button checks the latest GitHub release. When
@@ -399,12 +414,14 @@ responsibilities remain easy to understand.
 
 ## 📌 Development Status
 
-**Zufallswerk 2.1.1** is the current version.
+**Zufallswerk 2.1.2** is the current version.
 
 The 2.1 release includes:
 
 - 🖥️ Modern GTK interface
 - 🔐 Password generation
+- 🔢 Configurable PIN generation with 4–12 digits
+- 🙈 Hidden PIN display, individual copy buttons, digit filters and optional grouping
 - 🎲 Word-based passphrases
 - 🧩 Random character-block passphrases
 - 📊 Entropy calculation
@@ -412,7 +429,7 @@ The 2.1 release includes:
 - 📋 Clipboard integration
 - 🌍 German / English interface
 - 💾 Persistent language settings
-- 💾 Remembered password length and passphrase mode
+- 💾 Remembered password and PIN lengths and passphrase mode
 - 🇩🇪 German and English word lists
 - 🖥️ Wayland and X11 clipboard support
 - 🌙 GTK theme support
@@ -421,7 +438,7 @@ The 2.1 release includes:
 - 📦 Debian package
 
 The Debian package is built for the current system architecture. GitHub
-Actions creates or updates a release when a matching `v2.1.1` tag is pushed.
+Actions creates or updates a release when a matching `v2.1.2` tag is pushed.
 
 ---
 

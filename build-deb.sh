@@ -75,13 +75,13 @@ cat > packaging/usr/share/applications/zufallswerk.desktop <<EOF
 Version=1.0
 Type=Application
 Name=Zufallswerk
-GenericName=Password Generator
-Comment=Secure password and passphrase generator
+GenericName=Password and PIN Generator
+Comment=Secure password, PIN and passphrase generator
 Exec=/usr/bin/zufallswerk
 Icon=zufallswerk
 Terminal=false
 Categories=Utility;Security;
-Keywords=password;passphrase;generator;security;haskell;
+Keywords=password;pin;passphrase;generator;security;haskell;
 StartupNotify=true
 EOF
 
@@ -96,13 +96,13 @@ Architecture: ${ARCH}
 Maintainer: Markus <wildcardcharacter@icloud.com>
 Depends: libgtk-3-0t64, xclip | wl-clipboard, python3
 Homepage: https://wildcardcharacter.github.io
-Description: Secure password and passphrase generator
- Zufallswerk is a secure password and passphrase generator
+Description: Secure password, PIN and passphrase generator
+ Zufallswerk is a secure password, PIN and passphrase generator
  written in Haskell.
  .
- It supports customizable passwords, word-based passphrases,
- random character blocks, entropy calculation and password
- strength indicators.
+ It supports customizable passwords and PINs, word-based passphrases,
+ random character blocks, entropy calculation and password strength
+ indicators.
 EOF
 
 echo "==> Dateirechte setzen"

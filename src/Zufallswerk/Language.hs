@@ -46,6 +46,21 @@ module Zufallswerk.Language
     , mainPasswortBeschreibung
     , mainPassphrase
     , mainPassphraseBeschreibung
+    , mainPin
+    , mainPinBeschreibung
+    , pinTitel
+    , pinBeschreibung
+    , pinLaenge
+    , pinGenerieren
+    , pinSchliessen
+    , pinKopiert
+    , pinEntropie
+    , pinAnzahl
+    , pinAnzeigen
+    , pinKeineWiederholung
+    , pinZiffernAusschliessen
+    , pinGruppieren
+    , pinKopieren
     , mainEinstellungen
     , mainUeber
     , mainBeenden
@@ -295,8 +310,8 @@ mainTitel English = "Zufallswerk"
 
 
 mainUntertitel :: Sprache -> String
-mainUntertitel Deutsch = "Sichere Passwörter & Passphrasen"
-mainUntertitel English = "Secure Passwords & Passphrases"
+mainUntertitel Deutsch = "Passwörter, Passphrasen & PINs"
+mainUntertitel English = "Passwords, passphrases & PINs"
 
 
 mainFrage :: Sprache -> String
@@ -331,6 +346,66 @@ mainPassphraseBeschreibung Deutsch =
     "Sichere Passphrase erzeugen"
 mainPassphraseBeschreibung English =
     "Generate a secure passphrase"
+
+mainPin :: Sprache -> String
+mainPin Deutsch = "PIN"
+mainPin English = "PIN"
+
+mainPinBeschreibung :: Sprache -> String
+mainPinBeschreibung Deutsch = "Zufällige PIN erzeugen"
+mainPinBeschreibung English = "Generate a random PIN"
+
+pinTitel :: Sprache -> String
+pinTitel Deutsch = "🔢  PIN generieren"
+pinTitel English = "🔢  Generate PIN"
+
+pinBeschreibung :: Sprache -> String
+pinBeschreibung Deutsch = "Erzeuge eine zufällige PIN aus Ziffern."
+pinBeschreibung English = "Generate a random numeric PIN."
+
+pinLaenge :: Sprache -> String
+pinLaenge Deutsch = "PIN-Länge"
+pinLaenge English = "PIN length"
+
+pinGenerieren :: Sprache -> String
+pinGenerieren Deutsch = "🔄 PIN generieren"
+pinGenerieren English = "🔄 Generate PIN"
+
+pinSchliessen :: Sprache -> String
+pinSchliessen Deutsch = "Schließen"
+pinSchliessen English = "Close"
+
+pinKopiert :: Sprache -> String
+pinKopiert Deutsch = "✅ PIN wurde in die Zwischenablage kopiert."
+pinKopiert English = "✅ PIN copied to clipboard."
+
+pinEntropie :: Sprache -> Int -> String
+pinEntropie Deutsch bits = "📊 Entropie: " ++ show bits ++ " Bit"
+pinEntropie English bits = "📊 Entropy: " ++ show bits ++ " bits"
+
+pinAnzahl :: Sprache -> String
+pinAnzahl Deutsch = "Anzahl PINs"
+pinAnzahl English = "Number of PINs"
+
+pinAnzeigen :: Sprache -> String
+pinAnzeigen Deutsch = "PINs anzeigen"
+pinAnzeigen English = "Show PINs"
+
+pinKeineWiederholung :: Sprache -> String
+pinKeineWiederholung Deutsch = "Gleiche Nachbarziffern vermeiden"
+pinKeineWiederholung English = "Avoid repeated adjacent digits"
+
+pinZiffernAusschliessen :: Sprache -> String
+pinZiffernAusschliessen Deutsch = "0 und 1 ausschließen"
+pinZiffernAusschliessen English = "Exclude 0 and 1"
+
+pinGruppieren :: Sprache -> String
+pinGruppieren Deutsch = "PINs in Vierergruppen formatieren"
+pinGruppieren English = "Format PINs in groups of four"
+
+pinKopieren :: Sprache -> String -> String
+pinKopieren Deutsch nummer = "PIN " ++ nummer ++ " kopiert."
+pinKopieren English nummer = "PIN " ++ nummer ++ " copied."
 
 
 mainEinstellungen :: Sprache -> String

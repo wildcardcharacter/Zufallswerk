@@ -11,6 +11,7 @@ import qualified GI.Gtk.Objects.CssProvider as CssProvider
 import qualified GI.Gtk.Objects.StyleContext as StyleContext
 import Zufallswerk.Password
 import Zufallswerk.Passphrase
+import Zufallswerk.Pin
 import Zufallswerk.Language
 import Zufallswerk.Settings
 import System.Process (callCommand, callProcess, createProcess, proc)
@@ -25,6 +26,8 @@ import System.Directory (doesFileExist)
 import Zufallswerk.Updater
 
 aktualisiereHauptfenster :: Sprache
+    -> Gtk.Label
+    -> Gtk.Label
     -> Gtk.Label
     -> Gtk.Label
     -> Gtk.Label
@@ -48,6 +51,8 @@ aktualisiereHauptfenster
     passwordDescription
     passphraseTitle
     passphraseDescription
+    pinTitle
+    pinDescription
     settingsButton
     aboutButton
     updateButton
@@ -76,6 +81,9 @@ aktualisiereHauptfenster
 
     Gtk.labelSetText passphraseDescription
         (T.pack (mainPassphraseBeschreibung sprache))
+
+    Gtk.labelSetText pinTitle (T.pack (mainPin sprache))
+    Gtk.labelSetText pinDescription (T.pack (mainPinBeschreibung sprache))
 
     Gtk.buttonSetLabel settingsButton
         (T.pack (mainEinstellungen sprache))
@@ -124,7 +132,7 @@ main = do
     -- Hauptfenster
     window <- Gtk.new Gtk.Window
         [ (#title Gtk.:= T.pack ("Zufallswerk " ++ showVersion version))
-        , (#defaultWidth Gtk.:= 760)
+        , (#defaultWidth Gtk.:= 900)
         , (#defaultHeight Gtk.:= 500)
         , (#windowPosition Gtk.:= Gtk.WindowPositionCenter)
         ]
@@ -264,6 +272,29 @@ main = do
         [ (#label Gtk.:= T.pack (mainPassphraseBeschreibung sprache))
         ]
 
+    pinButton <- Gtk.new Gtk.Button []
+    pinBox <- Gtk.new Gtk.Box
+        [ (#orientation Gtk.:= Gtk.OrientationVertical)
+        , (#spacing Gtk.:= 8)
+        , (#halign Gtk.:= Gtk.AlignCenter)
+        ]
+    pinIcon <- Gtk.new Gtk.Label [ (#label Gtk.:= "🔢") ]
+    pinTitle <- Gtk.new Gtk.Label [ (#label Gtk.:= T.pack (mainPin sprache)) ]
+    pinDescription <- Gtk.new Gtk.Label
+        [ (#label Gtk.:= T.pack (mainPinBeschreibung sprache)) ]
+
+    pinContext <- Gtk.widgetGetStyleContext pinButton
+    StyleContext.styleContextAddClass pinContext "card"
+    Gtk.widgetSetName pinTitle "card-title"
+    Gtk.widgetSetName pinDescription "card-description"
+    Gtk.boxPackStart pinBox pinIcon False False 0
+    Gtk.boxPackStart pinBox pinTitle False False 0
+    Gtk.boxPackStart pinBox pinDescription False False 0
+    Gtk.containerAdd pinButton pinBox
+    _ <- Gtk.on pinButton #clicked $ do
+        aktuelleSprache <- readIORef spracheRef
+        zeigePinFenster window aktuelleSprache
+
     passphraseContext <- Gtk.widgetGetStyleContext passphraseButton
     StyleContext.styleContextAddClass passphraseContext "card"
     Gtk.widgetSetName passphraseTitle "card-title"
@@ -281,6 +312,7 @@ main = do
 
     Gtk.boxPackStart cards passwordButton True True 0
     Gtk.boxPackStart cards passphraseButton True True 0
+    Gtk.boxPackStart cards pinButton True True 0
 
     Gtk.boxPackStart content cards True True 0
     Gtk.boxPackStart mainBox content True True 0
@@ -339,6 +371,8 @@ main = do
                 passwordDescription
                 passphraseTitle
                 passphraseDescription
+                pinTitle
+                pinDescription
                 settingsButton
                 aboutButton
                 updateButton

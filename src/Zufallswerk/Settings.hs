@@ -6,6 +6,8 @@ module Zufallswerk.Settings
     , speichereSprache
     , ladePasswortLaenge
     , speicherePasswortLaenge
+    , ladePinLaenge
+    , speicherePinLaenge
     , ladePassphraseWortmodus
     , speicherePassphraseWortmodus
     , ladePassphraseWortlistenSprache
@@ -92,6 +94,23 @@ speicherePasswortLaenge :: Int -> IO ()
 speicherePasswortLaenge wert = do
     datei <- praeferenzDatei "password-length"
     if wert >= 4 && wert <= 256
+        then speichereDatei datei (show wert ++ "\n")
+        else return ()
+
+ladePinLaenge :: IO Int
+ladePinLaenge = do
+    datei <- praeferenzDatei "pin-length"
+    inhalt <- ladeDatei datei
+    return $ case inhalt >>= readMaybe . trim of
+        Just wert | wert >= 4 && wert <= 12 -> wert
+        _ -> 6
+  where
+    trim = reverse . dropWhile (== '\n') . reverse
+
+speicherePinLaenge :: Int -> IO ()
+speicherePinLaenge wert = do
+    datei <- praeferenzDatei "pin-length"
+    if wert >= 4 && wert <= 12
         then speichereDatei datei (show wert ++ "\n")
         else return ()
 

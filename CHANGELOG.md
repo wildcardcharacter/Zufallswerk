@@ -4,6 +4,17 @@ All notable changes to **Zufallswerk** are documented in this file.
 
 ---
 
+## [2.1.2] — 2026-12-06
+
+### Added
+
+- Configurable 4–12 digit PIN generator with secure random selection, entropy display and clipboard copying
+- PIN generator entry in the main window, in German and English
+- Remembered PIN length, hidden display, individual copy buttons for multiple PINs, repeated-digit and digit-exclusion options, and four-digit grouping
+- Debian package metadata now describes password, PIN and passphrase generation
+
+---
+
 ## [2.1.1] — 2026-11-17
 
 ### Added
