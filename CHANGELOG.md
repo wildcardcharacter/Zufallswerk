@@ -4,6 +4,15 @@ All notable changes to **Zufallswerk** are documented in this file.
 
 ---
 
+## [2.1.4] — 2026-12-10
+
+### Improved
+
+- Added AppStream metadata with application screenshots, license, descriptions and release details for software centers
+- Debian packages now include their installed size in package metadata
+
+---
+
 ## [2.1.3] — 2026-12-10
 
 ### Fixed

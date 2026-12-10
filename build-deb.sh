@@ -29,6 +29,7 @@ mkdir -p packaging/DEBIAN
 mkdir -p packaging/usr/bin
 mkdir -p packaging/usr/share/applications
 mkdir -p packaging/usr/share/icons/hicolor/256x256/apps
+mkdir -p packaging/usr/share/metainfo
 mkdir -p packaging/usr/share/zufallswerk/words
 mkdir -p packaging/usr/share/doc/zufallswerk
 
@@ -68,6 +69,10 @@ EOF
 cp "data/style.css" \
    "packaging/usr/share/zufallswerk/style.css"
 
+sed "s/@VERSION@/${VERSION}/g" \
+    data/io.github.wildcardcharacter.Zufallswerk.metainfo.xml.in \
+    > packaging/usr/share/metainfo/io.github.wildcardcharacter.Zufallswerk.metainfo.xml
+
 echo "==> Desktop-Datei erstellen"
 
 cat > packaging/usr/share/applications/zufallswerk.desktop <<EOF
@@ -87,12 +92,15 @@ EOF
 
 echo "==> Debian control-Datei erstellen"
 
+INSTALLED_SIZE="$(du -sk packaging/usr | cut -f1)"
+
 cat > packaging/DEBIAN/control <<EOF
 Package: ${APP_NAME}
 Version: ${VERSION}
 Section: utils
 Priority: optional
 Architecture: ${ARCH}
+Installed-Size: ${INSTALLED_SIZE}
 Maintainer: Markus <wildcardcharacter@icloud.com>
 Depends: libgtk-3-0t64, xclip | wl-clipboard, python3
 Homepage: https://wildcardcharacter.github.io
@@ -114,6 +122,9 @@ chmod 644 \
 
 chmod 644 \
     packaging/usr/share/zufallswerk/style.css
+
+chmod 644 \
+    packaging/usr/share/metainfo/io.github.wildcardcharacter.Zufallswerk.metainfo.xml
 
 chmod 644 \
     packaging/usr/share/zufallswerk/words/words_de.txt

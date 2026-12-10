@@ -60,7 +60,7 @@ ebenfalls der Paketdokumentation bei.
 ## Installation und Start
 
 Das Debian-Paket wird im Projektordner mit `./build-deb.sh` erstellt und kann
-anschließend mit `sudo apt install ./zufallswerk_2.1.3_amd64.deb` installiert
+anschließend mit `sudo apt install ./zufallswerk_2.1.4_amd64.deb` installiert
 werden. Die Paketabhängigkeiten umfassen GTK 3 sowie `wl-clipboard` oder
 `xclip` für die Zwischenablage sowie Python 3 für die Update-Prüfung. Unter
 Wayland wird `wl-copy`, unter X11 `xclip` verwendet.
@@ -71,12 +71,12 @@ der Systemauthentifizierung heruntergeladen und installiert werden. Bei einem
 Start aus dem Quellcode öffnet der Button stattdessen die Release-Seite.
 
 Falls die Update-Prüfung in Version **2.1.1** oder **2.1.2** hängen bleibt oder
-eine ungültige Versionsnummer meldet, installiere **2.1.3 einmal manuell**:
-[Debian-Paket herunterladen](https://github.com/wildcardcharacter/Zufallswerk/releases/download/v2.1.3/zufallswerk_2.1.3_amd64.deb)
-und mit `sudo apt install ./zufallswerk_2.1.3_amd64.deb` installieren. Danach
+eine ungültige Versionsnummer meldet, installiere **2.1.4 oder neuer einmal
+manuell**: [aktuellstes Debian-Paket herunterladen](https://github.com/wildcardcharacter/Zufallswerk/releases/latest)
+und mit `sudo apt install ./zufallswerk_2.1.4_amd64.deb` installieren. Danach
 funktioniert die Update-Prüfung wieder.
 
-Ein Versions-Tag wie `v2.1.3` baut automatisch ein Debian-Paket und erstellt
+Ein Versions-Tag wie `v2.1.4` baut automatisch ein Debian-Paket und erstellt
 oder aktualisiert den passenden GitHub-Release.
 
 Aus dem Quellcode bauen und starten:

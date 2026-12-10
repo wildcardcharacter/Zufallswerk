@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.wildcardcharacter.Zufallswerk</id>
+  <metadata_license>MIT</metadata_license>
+  <project_license>MIT</project_license>
+  <name>Zufallswerk</name>
+  <name xml:lang="de">Zufallswerk</name>
+  <summary>Secure password, PIN and passphrase generator</summary>
+  <summary xml:lang="de">Generator für sichere Passwörter, PINs und Passphrasen</summary>
+  <description>
+    <p>Generate passwords, numeric PINs and memorable passphrases locally on your Linux desktop.</p>
+    <p xml:lang="de">Erzeuge Passwörter, numerische PINs und merkbare Passphrasen lokal auf deinem Linux-Desktop.</p>
+    <p>Choose character sets and PIN options, use German or English word lists, and copy results directly to the clipboard.</p>
+    <p xml:lang="de">Wähle Zeichengruppen und PIN-Optionen, nutze deutsche oder englische Wortlisten und kopiere Ergebnisse direkt in die Zwischenablage.</p>
+  </description>
+  <launchable type="desktop-id">zufallswerk.desktop</launchable>
+  <url type="homepage">https://wildcardcharacter.github.io</url>
+  <url type="bugtracker">https://github.com/wildcardcharacter/Zufallswerk/issues</url>
+  <developer id="io.github.wildcardcharacter">
+    <name>Markus</name>
+  </developer>
+  <categories>
+    <category>Utility</category>
+    <category>Security</category>
+  </categories>
+  <keywords>
+    <keyword>password</keyword>
+    <keyword>pin</keyword>
+    <keyword>passphrase</keyword>
+    <keyword>generator</keyword>
+    <keyword>security</keyword>
+    <keyword xml:lang="de">Passwort</keyword>
+    <keyword xml:lang="de">PIN</keyword>
+    <keyword xml:lang="de">Passphrase</keyword>
+    <keyword xml:lang="de">Generator</keyword>
+    <keyword xml:lang="de">Sicherheit</keyword>
+  </keywords>
+  <screenshots>
+    <screenshot type="default">
+      <caption>Main window with password, passphrase and PIN generators</caption>
+      <caption xml:lang="de">Hauptfenster mit Passwort-, Passphrasen- und PIN-Generator</caption>
+      <image type="source" width="942" height="536">https://raw.githubusercontent.com/wildcardcharacter/Zufallswerk/v@VERSION@/assets/screenshots/main-window.png</image>
+    </screenshot>
+  </screenshots>
+  <releases>
+    <release version="@VERSION@" date="2026-12-10">
+      <description>
+        <p>Improved software-center details with application screenshots and complete license and package metadata.</p>
+        <p xml:lang="de">Verbesserte Software-Center-Ansicht mit Anwendungsbild sowie vollständigen Lizenz- und Paketangaben.</p>
+      </description>
+    </release>
+  </releases>
+  <content_rating type="oars-1.1"/>
+  <provides>
+    <binary>zufallswerk</binary>
+  </provides>
+</component>
