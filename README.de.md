@@ -70,6 +70,12 @@ Installation aus einem Debian-Paket kann das passende Paket nach Bestätigung
 der Systemauthentifizierung heruntergeladen und installiert werden. Bei einem
 Start aus dem Quellcode öffnet der Button stattdessen die Release-Seite.
 
+Falls die Update-Prüfung in Version **2.1.1** oder **2.1.2** hängen bleibt oder
+eine ungültige Versionsnummer meldet, installiere **2.1.3 einmal manuell**:
+[Debian-Paket herunterladen](https://github.com/wildcardcharacter/Zufallswerk/releases/download/v2.1.3/zufallswerk_2.1.3_amd64.deb)
+und mit `sudo apt install ./zufallswerk_2.1.3_amd64.deb` installieren. Danach
+funktioniert die Update-Prüfung wieder.
+
 Ein Versions-Tag wie `v2.1.3` baut automatisch ein Debian-Paket und erstellt
 oder aktualisiert den passenden GitHub-Release.
 

@@ -331,6 +331,12 @@ Zufallswerk was installed from a Debian package, it can download and install
 the matching package after you approve the system authentication prompt.
 When running a source build, the button opens the release page instead.
 
+If the update check hangs or reports an invalid version in **2.1.1** or
+**2.1.2**, install **2.1.3 manually once**: [download the amd64 Debian
+package](https://github.com/wildcardcharacter/Zufallswerk/releases/download/v2.1.3/zufallswerk_2.1.3_amd64.deb),
+then run `sudo apt install ./zufallswerk_2.1.3_amd64.deb`. Update checks will
+work normally after that.
+
 The Debian package has been successfully built, installed and tested
 on **Debian 13 (Trixie)**.
 
