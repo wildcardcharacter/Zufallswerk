@@ -41,7 +41,7 @@ Die Anwendung nutzt Haskell und GTK 3. [English documentation](README.md).
 <p align="center">
   <img src="assets/screenshots/about.png"
        width="600"
-       alt="Über-Zufallswerk-Dialog mit Versionsnummer 2.1.2">
+       alt="Über-Zufallswerk-Dialog">
 </p>
 
 Die Entropie ist ein theoretischer Schätzwert. Bei Passwörtern wird eine
@@ -60,7 +60,7 @@ ebenfalls der Paketdokumentation bei.
 ## Installation und Start
 
 Das Debian-Paket wird im Projektordner mit `./build-deb.sh` erstellt und kann
-anschließend mit `sudo apt install ./zufallswerk_2.1.2_amd64.deb` installiert
+anschließend mit `sudo apt install ./zufallswerk_2.1.3_amd64.deb` installiert
 werden. Die Paketabhängigkeiten umfassen GTK 3 sowie `wl-clipboard` oder
 `xclip` für die Zwischenablage sowie Python 3 für die Update-Prüfung. Unter
 Wayland wird `wl-copy`, unter X11 `xclip` verwendet.
@@ -70,7 +70,7 @@ Installation aus einem Debian-Paket kann das passende Paket nach Bestätigung
 der Systemauthentifizierung heruntergeladen und installiert werden. Bei einem
 Start aus dem Quellcode öffnet der Button stattdessen die Release-Seite.
 
-Ein Versions-Tag wie `v2.1.2` baut automatisch ein Debian-Paket und erstellt
+Ein Versions-Tag wie `v2.1.3` baut automatisch ein Debian-Paket und erstellt
 oder aktualisiert den passenden GitHub-Release.
 
 Aus dem Quellcode bauen und starten:

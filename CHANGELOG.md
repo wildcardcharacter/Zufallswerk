@@ -4,6 +4,16 @@ All notable changes to **Zufallswerk** are documented in this file.
 
 ---
 
+## [2.1.3] — 2026-12-10
+
+### Fixed
+
+- Update checks now complete reliably by running the background worker with the threaded GHC runtime and polling its result from GTK's main loop
+- Version parsing now accepts complete multi-part versions such as `2.1.2`
+- Update checks restore the button and report a clear message if they exceed the timeout
+
+---
+
 ## [2.1.2] — 2026-12-06
 
 ### Added

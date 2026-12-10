@@ -20,7 +20,8 @@ import Data.Version (showVersion)
 import Data.Version (Version, parseVersion)
 import Text.ParserCombinators.ReadP (readP_to_S)
 import Data.IORef
-import Control.Concurrent (forkIO)
+import Control.Concurrent (MVar, forkIO, newEmptyMVar, putMVar, tryTakeMVar)
+import Control.Exception (SomeException, try)
 import Control.Monad (filterM, void)
 import System.Directory (doesFileExist)
 import Zufallswerk.Updater
@@ -405,23 +406,53 @@ updateButtonText English = "⬆ Check for updates"
 
 pruefeUpdates :: Gtk.Window -> Gtk.Button -> Sprache -> IO ()
 pruefeUpdates parent button sprache = do
+    resultMVar <- newEmptyMVar
+        :: IO (MVar (Either String Release, Maybe String))
+    ticks <- newIORef (0 :: Int)
     Gtk.widgetSetSensitive button False
     Gtk.buttonSetLabel button (T.pack $ case sprache of
         Deutsch -> "Prüfe Updates …"
         English -> "Checking for updates …")
+
+    -- Poll from the GTK main loop. Adding the callback from the worker thread
+    -- can leave the button stuck on some GLib/GTK combinations.
+    _ <- GLib.timeoutAdd GLib.PRIORITY_DEFAULT 100 $ do
+        result <- tryTakeMVar resultMVar
+        case result of
+            Just (releaseResult, installed) -> do
+                Gtk.widgetSetSensitive button True
+                Gtk.buttonSetLabel button (T.pack (updateButtonText sprache))
+                case releaseResult of
+                    Left problem -> zeigeHinweis parent sprache
+                        (case sprache of
+                            Deutsch -> "Updateprüfung fehlgeschlagen"
+                            English -> "Update check failed") problem
+                    Right release -> zeigeUpdateErgebnis parent button sprache installed release
+                pure False
+            Nothing -> do
+                count <- readIORef ticks
+                if count >= 300
+                    then do
+                        Gtk.widgetSetSensitive button True
+                        Gtk.buttonSetLabel button (T.pack (updateButtonText sprache))
+                        zeigeHinweis parent sprache
+                            (if sprache == Deutsch then "Updateprüfung fehlgeschlagen" else "Update check failed")
+                            (if sprache == Deutsch
+                                then "Die Updateprüfung hat zu lange gedauert. Bitte versuche es erneut."
+                                else "The update check took too long. Please try again.")
+                        pure False
+                    else writeIORef ticks (count + 1) >> pure True
+
     _ <- forkIO $ do
-        releaseResult <- latestRelease
-        installed <- installedPackageVersion
-        void $ GLib.idleAdd 0 $ do
-            Gtk.widgetSetSensitive button True
-            Gtk.buttonSetLabel button (T.pack (updateButtonText sprache))
-            case releaseResult of
-                Left problem -> zeigeHinweis parent sprache
-                    (case sprache of
-                        Deutsch -> "Updateprüfung fehlgeschlagen"
-                        English -> "Update check failed") problem
-                Right release -> zeigeUpdateErgebnis parent button sprache installed release
-            pure False
+        result <- (try $ do
+            releaseResult <- latestRelease
+            installed <- installedPackageVersion
+            pure (releaseResult, installed))
+            :: IO (Either SomeException (Either String Release, Maybe String))
+        case result of
+            Left problem -> putMVar resultMVar
+                (Left ("Updateprüfung fehlgeschlagen: " ++ show problem), Nothing)
+            Right outcome -> putMVar resultMVar outcome
     pure ()
 
 zeigeUpdateErgebnis :: Gtk.Window -> Gtk.Button -> Sprache -> Maybe String -> Release -> IO ()
@@ -468,9 +499,10 @@ zeigeUpdateErgebnis parent button sprache installed release =
         English -> "Update available"
 
 parseVersionString :: String -> Maybe Version
-parseVersionString input = case readP_to_S parseVersion input of
-    (parsed, ""): _ -> Just parsed
-    _ -> Nothing
+parseVersionString input = case
+    [parsed | (parsed, "") <- readP_to_S parseVersion input] of
+        (parsed:_) -> Just parsed
+        [] -> Nothing
 
 installiereRelease :: Gtk.Window -> Gtk.Button -> Sprache -> Release -> IO ()
 installiereRelease parent button sprache release = do

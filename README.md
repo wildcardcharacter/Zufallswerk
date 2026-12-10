@@ -15,7 +15,7 @@
 **Language:** English · [Deutsch](README.de.md)
 
 <p align="center">
-  <img src="https://img.shields.io/badge/version-2.1.2-2ea44f?style=for-the-badge">
+  <img src="https://img.shields.io/badge/version-2.1.3-2ea44f?style=for-the-badge">
   <img src="https://img.shields.io/badge/platform-Linux-333333?style=for-the-badge&logo=linux">
   <img src="https://img.shields.io/badge/Debian-13-A81D33?style=for-the-badge&logo=debian">
   <img src="https://img.shields.io/badge/Haskell-5e5086?style=for-the-badge&logo=haskell">
@@ -233,7 +233,7 @@ The application includes a dedicated About dialog with:
 <p align="center">
   <img src="assets/screenshots/about.png"
        width="600"
-       alt="About dialog for Zufallswerk 2.1.2">
+       alt="About dialog for Zufallswerk">
 </p>
 
 ---
@@ -309,13 +309,13 @@ A Debian package can be built directly from the project:
 This creates a package for the current system architecture, for example:
 
 ```text
-zufallswerk_2.1.2_amd64.deb
+zufallswerk_2.1.3_amd64.deb
 ```
 
 Install the package with:
 
 ```bash
-sudo apt install ./zufallswerk_2.1.2_amd64.deb
+sudo apt install ./zufallswerk_2.1.3_amd64.deb
 ```
 
 The package includes the application, desktop entry, icon, GTK stylesheet and
@@ -323,7 +323,7 @@ both word lists: `words_de.txt` and the English EFF list `words_en_eff.txt`.
 They are installed under `/usr/share/zufallswerk/words/`. The EFF list's
 license and attribution are included in the package documentation. Python 3
 is included as a dependency for release checks and package downloads. Push a
-version tag such as `v2.1.2` to build a Debian package and create or update a
+version tag such as `v2.1.3` to build a Debian package and create or update a
 GitHub Release automatically.
 
 The **Check for updates** button checks the latest GitHub release. When
@@ -414,7 +414,7 @@ responsibilities remain easy to understand.
 
 ## 📌 Development Status
 
-**Zufallswerk 2.1.2** is the current version.
+**Zufallswerk 2.1.3** is the current version.
 
 The 2.1 release includes:
 
@@ -438,7 +438,7 @@ The 2.1 release includes:
 - 📦 Debian package
 
 The Debian package is built for the current system architecture. GitHub
-Actions creates or updates a release when a matching `v2.1.2` tag is pushed.
+Actions creates or updates a release when a matching `v2.1.3` tag is pushed.
 
 ---
 
