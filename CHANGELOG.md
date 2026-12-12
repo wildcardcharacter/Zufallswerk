@@ -4,6 +4,14 @@ All notable changes to **Zufallswerk** are documented in this file.
 
 ---
 
+## [2.1.5] — 2026-12-12
+
+### Improved
+
+- Clarified the About dialog subtitle and entropy explanation in German and English
+
+---
+
 ## [2.1.4] — 2026-12-10
 
 ### Improved

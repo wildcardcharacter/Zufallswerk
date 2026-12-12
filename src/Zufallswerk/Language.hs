@@ -431,19 +431,19 @@ aboutTitel Deutsch = "Über Zufallswerk"
 aboutTitel English = "About Zufallswerk"
 
 aboutUntertitel :: Sprache -> String
-aboutUntertitel Deutsch = "Secure Password Generator · Written in Haskell"
-aboutUntertitel English = "Secure Password Generator · Written in Haskell"
+aboutUntertitel Deutsch = "Passwort-, PIN- und Passphasengenerator · entwickelt mit Haskell"
+aboutUntertitel English = "Password, PIN and passphrase generator · written in Haskell"
 
 aboutEntropieTitel :: Sprache -> String
-aboutEntropieTitel Deutsch = "Was bedeutet Entropie?"
-aboutEntropieTitel English = "What is entropy?"
+aboutEntropieTitel Deutsch = "Was sagt der Entropiewert aus?"
+aboutEntropieTitel English = "What does the entropy value tell you?"
 
 aboutEntropieText :: Sprache -> String
 aboutEntropieText Deutsch =
-    "Die Entropie ist ein theoretischer Schätzwert. Bei Passwörtern wird eine gleichverteilte, unabhängige Wahl aus dem Zeichensatz angenommen; Wörter werden mit Zurücklegen aus der Liste gewählt. Nutzerverhalten und Implementierungsfehler werden nicht bewertet. Der Wert ersetzt keine unabhängige Sicherheitsprüfung."
+    "Der angezeigte Entropiewert ist eine theoretische Schätzung der möglichen Ergebnisse mit den gewählten Einstellungen. Er setzt eine korrekte, gleichverteilte Zufallsauswahl voraus. Bei Passphrasen kann ein Wort mehrfach vorkommen. Menschliches Verhalten und mögliche Fehler in der Implementierung werden dabei nicht berücksichtigt; der Wert ersetzt kein Sicherheitsaudit."
 
 aboutEntropieText English =
-    "Entropy is a theoretical estimate. Passwords assume uniform, independent choices from the character set; words are sampled from the list with replacement. User behavior and implementation flaws are not assessed. This value is not an independent security audit."
+    "The displayed entropy value is a theoretical estimate of the possible results for the selected settings. It assumes that random choices are made correctly and uniformly. A word may appear more than once in a passphrase. The estimate does not account for human behavior or possible implementation flaws, and it is not a security audit."
 
 aboutCopyright :: Sprache -> String
 aboutCopyright Deutsch = "© 2026 Markus"

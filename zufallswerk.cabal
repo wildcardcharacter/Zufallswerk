@@ -1,6 +1,6 @@
 cabal-version: 3.0
 name: zufallswerk
-version: 2.1.4
+version: 2.1.5
 build-type: Simple
 
 extra-source-files:

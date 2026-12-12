@@ -43,7 +43,7 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="@VERSION@" date="2026-12-10">
+    <release version="@VERSION@" date="2026-12-12">
       <description>
         <p>Improved software-center details with application screenshots and complete license and package metadata.</p>
         <p xml:lang="de">Verbesserte Software-Center-Ansicht mit Anwendungsbild sowie vollständigen Lizenz- und Paketangaben.</p>
